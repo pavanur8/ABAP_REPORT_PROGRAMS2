@@ -1,0 +1,221 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZALV_TRAFFIC641</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZALV_TRAFFIC641</h2>
+<h3> Description: ALV Trafficl Ligth Report</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZALV_TRAFFIC641<br />
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;&nbsp;LT_641<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zalv_traffic641.<br />
+<br />
+TYPES : BEGIN OF lty,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vbeln&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;vbeln_va,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erdat&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;erdat,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ernam&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;ernam,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;light(4)&nbsp;TYPE&nbsp;c,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;lty.<br />
+<br />
+DATA : lt TYPE TABLE OF lty,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lw&nbsp;TYPE&nbsp;lty.<br />
+<br />
+DATA : d_vb TYPE vbeln_va.<br />
+<br />
+SELECT-OPTIONS : s_vbeln FOR d_vb.<br />
+<br />
+SELECT vbeln erdat ernam<br />
+FROM vbak<br />
+INTO TABLE lt<br />
+WHERE vbeln IN s_vbeln.<br />
+<br />
+LOOP AT lt INTO lw.<br />
+&nbsp;&nbsp;IF&nbsp;lw-ernam&nbsp;=&nbsp;'TECH_17'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lw-light&nbsp;=&nbsp;1.<br />
+&nbsp;&nbsp;ELSEIF&nbsp;lw-ernam&nbsp;=&nbsp;'TECH_16'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lw-light&nbsp;=&nbsp;2.<br />
+&nbsp;&nbsp;ELSE.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lw-light&nbsp;=&nbsp;3.<br />
+&nbsp;&nbsp;ENDIF.<br />
+&nbsp;&nbsp;MODIFY&nbsp;lt&nbsp;FROM&nbsp;lw&nbsp;TRANSPORTING&nbsp;light.<br />
+&nbsp;&nbsp;CLEAR&nbsp;lw.<br />
+ENDLOOP.<br />
+   </div>
+   <div class="codeComment">
+*<br />
+*LOOP&nbsp;AT&nbsp;lt&nbsp;INTO&nbsp;lw.<br />
+*&nbsp;&nbsp;IF&nbsp;lw-ernam&nbsp;=&nbsp;'TECH_17'.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;lw-light&nbsp;=&nbsp;'C610'.<br />
+*&nbsp;&nbsp;ELSEIF&nbsp;lw-ernam&nbsp;=&nbsp;'TECH_16'.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;lw-light&nbsp;=&nbsp;'C510'.<br />
+*&nbsp;&nbsp;ELSE.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;lw-light&nbsp;=&nbsp;'C410'.<br />
+*&nbsp;&nbsp;ENDIF.<br />
+*&nbsp;&nbsp;MODIFY&nbsp;lt&nbsp;FROM&nbsp;lw&nbsp;TRANSPORTING&nbsp;light.<br />
+*&nbsp;&nbsp;CLEAR&nbsp;lw.<br />
+*ENDLOOP.<br />
+<br />
+*LOOP&nbsp;AT&nbsp;lt&nbsp;INTO&nbsp;lw.<br />
+*&nbsp;&nbsp;IF&nbsp;lw-ernam&nbsp;=&nbsp;'TECH_17'.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;lw-light&nbsp;=&nbsp;'C601'.<br />
+*&nbsp;&nbsp;ELSEIF&nbsp;lw-ernam&nbsp;=&nbsp;'TECH_16'.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;lw-light&nbsp;=&nbsp;'C501'.<br />
+*&nbsp;&nbsp;ELSE.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;lw-light&nbsp;=&nbsp;'C401'.<br />
+*&nbsp;&nbsp;ENDIF.<br />
+*&nbsp;&nbsp;MODIFY&nbsp;lt&nbsp;FROM&nbsp;lw&nbsp;TRANSPORTING&nbsp;light.<br />
+*&nbsp;&nbsp;CLEAR&nbsp;lw.<br />
+*ENDLOOP.<br />
+<br />
+<br />
+<br />
+<br />
+   </div>
+   <div class="code">
+PERFORM alv1.<br />
+<br />
+FORM alv1.<br />
+&nbsp;&nbsp;DATA&nbsp;:&nbsp;lt_fieldcat&nbsp;TYPE&nbsp;slis_t_fieldcat_alv,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lw_fieldcat&nbsp;TYPE&nbsp;slis_fieldcat_alv.<br />
+&nbsp;&nbsp;DATA&nbsp;:&nbsp;wa_layout&nbsp;TYPE&nbsp;slis_layout_alv.<br />
+<br />
+lw_fieldcat-col_pos = 1.<br />
+lw_fieldcat-fieldname = 'VBELN'.<br />
+lw_fieldcat-seltext_m = text-000.<br />
+lw_fieldcat-icon = 'X'.<br />
+APPEND lw_fieldcat TO lt_fieldcat.<br />
+CLEAR lw_fieldcat.<br />
+<br />
+lw_fieldcat-col_pos = 2.<br />
+lw_fieldcat-fieldname = 'ERDAT'.<br />
+lw_fieldcat-seltext_m = text-001.<br />
+lw_fieldcat-icon = 'X'.<br />
+APPEND lw_fieldcat TO lt_fieldcat.<br />
+CLEAR lw_fieldcat.<br />
+<br />
+lw_fieldcat-col_pos = 3.<br />
+lw_fieldcat-fieldname = 'ERNAM'.<br />
+lw_fieldcat-seltext_m = text-002.<br />
+lw_fieldcat-icon = 'X'.<br />
+APPEND lw_fieldcat TO lt_fieldcat.<br />
+CLEAR lw_fieldcat.<br />
+<br />
+wa_layout-lights_fieldname = 'LIGHT'.<br />
+   </div>
+   <div class="codeComment">
+*wa_layout-info_fieldname&nbsp;=&nbsp;'LIGHT'.<br />
+   </div>
+   <div class="code">
+wa_layout-colwidth_optimize = 'X'.<br />
+wa_layout-zebra = 'X'.<br />
+<br />
+CALL FUNCTION 'REUSE_ALV_GRID_DISPLAY'<br />
+&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;i_callback_top_of_page&nbsp;=&nbsp;'TOP_OF_PAGE'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;i_callback_program&nbsp;=&nbsp;sy-repid<br />
+&nbsp;&nbsp;&nbsp;&nbsp;is_layout&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;wa_layout<br />
+&nbsp;&nbsp;&nbsp;&nbsp;it_fieldcat&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;lt_fieldcat<br />
+&nbsp;&nbsp;TABLES<br />
+&nbsp;&nbsp;&nbsp;&nbsp;t_outtab&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;lt<br />
+&nbsp;&nbsp;EXCEPTIONS<br />
+&nbsp;&nbsp;&nbsp;&nbsp;program_error&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;1<br />
+&nbsp;&nbsp;&nbsp;&nbsp;OTHERS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;2.<br />
+IF sy-subrc &lt;&gt; 0.<br />
+&nbsp;&nbsp;WRITE&nbsp;text-003.<br />
+ENDIF.<br />
+ENDFORM.<br />
+<br />
+FORM TOP_OF_PAGE.<br />
+<br />
+DATA : lt_logo TYPE slis_t_listheader.<br />
+DATA : lw_logo TYPE slis_listheader.<br />
+<br />
+lw_logo-typ = 'H'.<br />
+lw_logo-info = text-004.<br />
+APPEND lw_logo to  lt_logo.<br />
+CLEAR lw_logo.<br />
+<br />
+lw_logo-typ = 'S'.<br />
+lw_logo-info = sy-uname.<br />
+APPEND lw_logo to  lt_logo.<br />
+CLEAR lw_logo.<br />
+<br />
+<br />
+CALL FUNCTION 'REUSE_ALV_COMMENTARY_WRITE'<br />
+&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;it_list_commentary&nbsp;=&nbsp;lt_logo<br />
+&nbsp;&nbsp;&nbsp;&nbsp;i_logo&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;'ZLT_LOGO18'.<br />
+ENDFORM.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*Text&nbsp;elements<br />
+*----------------------------------------------------------<br />
+*&nbsp;000&nbsp;'Document&nbsp;No<br />
+*&nbsp;001&nbsp;Date<br />
+*&nbsp;002&nbsp;Name<br />
+*&nbsp;003&nbsp;ALV&nbsp;Display&nbsp;Failed<br />
+*&nbsp;004&nbsp;ALV&nbsp;Report&nbsp;With&nbsp;Logo<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

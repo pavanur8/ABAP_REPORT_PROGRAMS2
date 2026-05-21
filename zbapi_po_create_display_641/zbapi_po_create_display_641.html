@@ -1,0 +1,239 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZBAPI_PO_CREATE_DISPLAY_641</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZBAPI_PO_CREATE_DISPLAY_641</h2>
+<h3> Description: create and display using BAPi</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+**&---------------------------------------------------------------------*<br />
+**&&nbsp;Report&nbsp;ZBAPI_PO_CREATE_DISPLAY_641<br />
+**&---------------------------------------------------------------------*<br />
+**&<br />
+**&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zbapi_po_create_display_641.<br />
+<br />
+PARAMETERS: p_pr TYPE banfn OBLIGATORY.<br />
+<br />
+PARAMETERS: rb_cr   RADIOBUTTON GROUP rad1 DEFAULT 'X' USER-COMMAND rb,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rb_disp&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;rad1.<br />
+DATA : lt_items  TYPE TABLE OF bapiekpo,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ls_return&nbsp;TYPE&nbsp;bapiret2.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*<br />
+*PARAMETERS&nbsp;:&nbsp;p_pr&nbsp;TYPE&nbsp;banfn.<br />
+<br />
+*DATA:&nbsp;lt_poitem&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;bapimepoitem,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lt_poitemx&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;bapimepoitemx,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lt_poaccount&nbsp;&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;bapimepoaccount,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lt_poaccountx&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;bapimepoaccountx,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lt_return&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;bapiret2,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ls_header&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;bapimepoheader,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ls_headerx&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;bapimepoheaderx,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lv_po_number&nbsp;&nbsp;TYPE&nbsp;bapimepoheader-po_number.<br />
+<br />
+   </div>
+   <div class="code">
+DATA: lt_poitem     TYPE TABLE OF bapimepoitem,<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lt_poitemx&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;bapimepoitemx,<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lt_poaccount&nbsp;&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;bapimepoaccount,<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lt_poaccountx&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;bapimepoaccountx,<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lt_return&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;bapiret2,<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ls_header&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;bapimepoheader,<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ls_headerx&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;bapimepoheaderx,<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lv_po_number&nbsp;&nbsp;TYPE&nbsp;bapimepoheader-po_number.<br />
+IF rb_cr = 'X'.<br />
+&nbsp;&nbsp;ls_header-doc_type&nbsp;&nbsp;=&nbsp;'NB'.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Standard&nbsp;PO<br />
+<br />
+&nbsp;&nbsp;ls_header-vendor&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;'0000001001'.&nbsp;&nbsp;&nbsp;&nbsp;"Vendor&nbsp;Number<br />
+<br />
+&nbsp;&nbsp;ls_header-purch_org&nbsp;=&nbsp;'RE01'.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Purchasing&nbsp;Organization<br />
+<br />
+&nbsp;&nbsp;ls_header-pur_group&nbsp;=&nbsp;'001'.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Purchasing&nbsp;Group<br />
+<br />
+&nbsp;&nbsp;ls_header-comp_code&nbsp;=&nbsp;'RE01'.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Company&nbsp;Code<br />
+<br />
+&nbsp;&nbsp;ls_headerx-doc_type&nbsp;&nbsp;=&nbsp;'X'.<br />
+<br />
+&nbsp;&nbsp;ls_headerx-vendor&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;'X'.<br />
+<br />
+&nbsp;&nbsp;ls_headerx-purch_org&nbsp;=&nbsp;'X'.<br />
+<br />
+&nbsp;&nbsp;ls_headerx-pur_group&nbsp;=&nbsp;'X'.<br />
+<br />
+&nbsp;&nbsp;ls_headerx-comp_code&nbsp;=&nbsp;'X'.<br />
+<br />
+&nbsp;&nbsp;DATA:&nbsp;lt_pr&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;eban,<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ls_pr&nbsp;TYPE&nbsp;eban.<br />
+<br />
+&nbsp;&nbsp;SELECT&nbsp;*&nbsp;FROM&nbsp;eban&nbsp;INTO&nbsp;TABLE&nbsp;lt_pr&nbsp;WHERE&nbsp;banfn&nbsp;=&nbsp;p_pr.<br />
+<br />
+<br />
+&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;lt_pr&nbsp;INTO&nbsp;ls_pr.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;DATA(ls_item)&nbsp;=&nbsp;VALUE&nbsp;bapimepoitem(<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;po_item&nbsp;&nbsp;&nbsp;=&nbsp;ls_pr-bnfpo<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;material&nbsp;&nbsp;=&nbsp;ls_pr-matnr<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;plant&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;ls_pr-werks<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;quantity&nbsp;&nbsp;=&nbsp;ls_pr-menge<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;preq_no&nbsp;&nbsp;&nbsp;=&nbsp;ls_pr-banfn<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;preq_item&nbsp;=&nbsp;ls_pr-bnfpo<br />
+<br />
+&nbsp;&nbsp;).<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;ls_item&nbsp;TO&nbsp;lt_poitem.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Mark&nbsp;fields&nbsp;as&nbsp;updated<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;DATA(ls_itemx)&nbsp;=&nbsp;VALUE&nbsp;bapimepoitemx(<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;po_item&nbsp;&nbsp;&nbsp;=&nbsp;ls_pr-bnfpo<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;po_itemx&nbsp;&nbsp;=&nbsp;'X'<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;material&nbsp;&nbsp;=&nbsp;'X'<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;plant&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;'X'<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;quantity&nbsp;&nbsp;=&nbsp;'X'<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;preq_no&nbsp;&nbsp;&nbsp;=&nbsp;'X'<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;preq_item&nbsp;=&nbsp;'X'<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;).<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;ls_itemx&nbsp;TO&nbsp;lt_poitemx.<br />
+<br />
+&nbsp;&nbsp;ENDLOOP.<br />
+<br />
+&nbsp;&nbsp;CALL&nbsp;FUNCTION&nbsp;'BAPI_PO_CREATE1'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;poheader&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;ls_header<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;poheaderx&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;ls_headerx<br />
+&nbsp;&nbsp;&nbsp;&nbsp;IMPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exppurchaseorder&nbsp;=&nbsp;lv_po_number<br />
+&nbsp;&nbsp;&nbsp;&nbsp;TABLES<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;lt_return<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;poitem&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;lt_poitem<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;poitemx&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;lt_poitemx<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;poaccount&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;lt_poaccount<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;poaccountx&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;lt_poaccountx.<br />
+&nbsp;&nbsp;CALL&nbsp;FUNCTION&nbsp;'BAPI_TRANSACTION_COMMIT'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wait&nbsp;=&nbsp;'X'.<br />
+<br />
+&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/&nbsp;'Created&nbsp;Purchase&nbsp;Number&nbsp;=&nbsp;',lv_po_number.<br />
+ENDIF.<br />
+<br />
+IF rb_disp = 'X'.<br />
+<br />
+&nbsp;&nbsp;CALL&nbsp;FUNCTION&nbsp;'BAPI_PO_GETDETAIL'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;purchaseorder&nbsp;=&nbsp;p_pr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;items&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;'X'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;TABLES<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;po_items&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;lt_items.<br />
+<br />
+&nbsp;&nbsp;"&nbsp;Print&nbsp;PO&nbsp;Item&nbsp;Details<br />
+&nbsp;&nbsp;CALL&nbsp;FUNCTION&nbsp;'REUSE_ALV_GRID_DISPLAY'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_callback_program&nbsp;=&nbsp;sy-repid<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_structure_name&nbsp;&nbsp;&nbsp;=&nbsp;'BAPIEKPO'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;TABLES<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;t_outtab&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;lt_items<br />
+&nbsp;&nbsp;&nbsp;&nbsp;EXCEPTIONS<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;program_error&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;1<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OTHERS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;2.<br />
+&nbsp;&nbsp;IF&nbsp;sy-subrc&nbsp;&lt;&gt;&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;RETURN.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+<br />
+<br />
+ENDIF.<br />
+<br />
+<br />
+   </div>
+   <div class="codeComment">
+*Selection&nbsp;texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;P_PR&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;RB_CR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Create&nbsp;PO<br />
+*&nbsp;RB_DISP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Display&nbsp;PO<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZALV2_641</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZALV2_641</h2>
+<h3> Description: sample alv report</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZALV1_641<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zalv2_641.<br />
+<br />
+TABLES t001w.<br />
+<br />
+TYPES : BEGIN OF lt001w,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;werks&nbsp;TYPE&nbsp;werks_d,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name1&nbsp;TYPE&nbsp;name1,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bwkey&nbsp;TYPE&nbsp;bwkey,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name2&nbsp;TYPE&nbsp;name2,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stras&nbsp;TYPE&nbsp;stras,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstlz&nbsp;TYPE&nbsp;pstlz,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ort01&nbsp;TYPE&nbsp;ort01,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;lt001w.<br />
+<br />
+TYPES : BEGIN OF lt001l,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;werks&nbsp;TYPE&nbsp;werks_d,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lgort&nbsp;TYPE&nbsp;lgort_d,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lgobe&nbsp;TYPE&nbsp;lgobe,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;lt001l.<br />
+<br />
+DATA itab_w TYPE TABLE OF lt001w.<br />
+DATA wa_w TYPE lt001w.<br />
+DATA itab_l TYPE TABLE OF lt001l.<br />
+DATA wa_l TYPE  lt001l.<br />
+DATA itab_final TYPE TABLE OF zstr_final_641.<br />
+DATA wa_final TYPE zstr_final_641.<br />
+DATA itab_filter TYPE slis_t_filter_alv.<br />
+DATA wa_filter TYPE slis_filter_alv.<br />
+<br />
+SELECT-OPTIONS s_werks FOR t001w-werks.<br />
+<br />
+SELECT werks name1 bwkey name2 stras pstlz ort01<br />
+FROM t001w<br />
+INTO TABLE itab_w<br />
+WHERE werks IN s_werks.<br />
+<br />
+IF itab_w IS NOT INITIAL.<br />
+&nbsp;&nbsp;SELECT&nbsp;werks&nbsp;&nbsp;lgort&nbsp;lgobe<br />
+&nbsp;&nbsp;FROM&nbsp;t001l<br />
+&nbsp;&nbsp;INTO&nbsp;TABLE&nbsp;itab_l<br />
+&nbsp;&nbsp;FOR&nbsp;ALL&nbsp;ENTRIES&nbsp;IN&nbsp;itab_w<br />
+&nbsp;&nbsp;WHERE&nbsp;werks&nbsp;=&nbsp;itab_w-werks.<br />
+ENDIF.<br />
+<br />
+LOOP AT itab_w INTO wa_w.<br />
+&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;itab_l&nbsp;INTO&nbsp;wa_l&nbsp;WHERE&nbsp;werks&nbsp;=&nbsp;wa_w-werks.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wa_final-werks&nbsp;=&nbsp;wa_w-werks.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wa_final-name1&nbsp;=&nbsp;wa_w-name1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wa_final-bwkey&nbsp;=&nbsp;wa_w-bwkey.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wa_final-name2&nbsp;=&nbsp;wa_w-name2.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wa_final-stras&nbsp;=&nbsp;wa_w-stras.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wa_final-pstlz&nbsp;=&nbsp;wa_w-pstlz.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wa_final-ort01&nbsp;=&nbsp;wa_w-ort01.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wa_final-lgort&nbsp;=&nbsp;wa_l-lgort.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wa_final-lgobe&nbsp;=&nbsp;wa_l-lgobe.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;wa_final&nbsp;TO&nbsp;itab_final.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CLEAR&nbsp;wa_final.<br />
+&nbsp;&nbsp;ENDLOOP.<br />
+ENDLOOP.<br />
+   </div>
+   <div class="codeComment">
+*==================================================<br />
+   </div>
+   <div class="code">
+LOOP AT itab_final INTO wa_final.<br />
+&nbsp;&nbsp;IF&nbsp;wa_final-pstlz&nbsp;=&nbsp;'600089'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;wa_final&nbsp;TO&nbsp;itab_filter.<br />
+&nbsp;&nbsp;ENDIF.<br />
+ENDLOOP.<br />
+   </div>
+   <div class="codeComment">
+*wa_filter-fieldname&nbsp;=&nbsp;'PSTLZ'.<br />
+*wa_filter-sign0&nbsp;=&nbsp;'I'.<br />
+*wa_filter-optio&nbsp;=&nbsp;'EQ'.<br />
+**wa_filter-lowercaswe&nbsp;=&nbsp;'S600089'.<br />
+*APPEND&nbsp;wa_filter&nbsp;TO&nbsp;itab_filter.<br />
+*==================================================<br />
+   </div>
+   <div class="code">
+CALL FUNCTION 'REUSE_ALV_GRID_DISPLAY'<br />
+&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;i_structure_name&nbsp;=&nbsp;'ZSTR_FINAL_641'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;it_filter&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;itab_FILTER<br />
+&nbsp;&nbsp;TABLES<br />
+&nbsp;&nbsp;&nbsp;&nbsp;t_outtab&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;itab_final<br />
+&nbsp;&nbsp;EXCEPTIONS<br />
+&nbsp;&nbsp;&nbsp;&nbsp;program_error&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;1<br />
+&nbsp;&nbsp;&nbsp;&nbsp;OTHERS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;2.<br />
+IF sy-subrc &lt;&gt; 0.<br />
+&nbsp;&nbsp;WRITE&nbsp;'Implement&nbsp;suitable&nbsp;error&nbsp;handling&nbsp;here'.<br />
+ENDIF.<br />
+<br />
+<br />
+   </div>
+   <div class="codeComment">
+*Selection&nbsp;texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;S_WERKS&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

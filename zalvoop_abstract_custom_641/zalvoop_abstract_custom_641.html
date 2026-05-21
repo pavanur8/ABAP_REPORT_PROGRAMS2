@@ -1,0 +1,232 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZALVOOP_ABSTRACT_CUSTOM_641</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZALVOOP_ABSTRACT_CUSTOM_641</h2>
+<h3> Description: simple custom conatine using abstract</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZALVOOP_ABSTRACT_CUSTOM_641<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zalvoop_abstract_custom_641.<br />
+<br />
+TYPES : BEGIN OF ls,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vbeln&nbsp;TYPE&nbsp;vbeln_va,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erzet&nbsp;TYPE&nbsp;erzet,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erdat&nbsp;TYPE&nbsp;erdat,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ernam&nbsp;TYPE&nbsp;ernam,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vbtyp&nbsp;TYPE&nbsp;vbtypl,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;ls.<br />
+<br />
+TYPES : BEGIN OF ls_vbap,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vbeln&nbsp;TYPE&nbsp;vbeln_va,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;posnr&nbsp;TYPE&nbsp;posnr_va,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;matnr&nbsp;TYPE&nbsp;matnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pmatn&nbsp;TYPE&nbsp;pmatn,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;matkl&nbsp;TYPE&nbsp;matkl,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pstyv&nbsp;TYPE&nbsp;pstyv,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;ls_vbap.<br />
+<br />
+TYPES : BEGIN OF ls_vbpa,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vbeln&nbsp;TYPE&nbsp;vbeln_va,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;posnr&nbsp;TYPE&nbsp;posnr_va,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;parvw&nbsp;TYPE&nbsp;parvw,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;kunnr&nbsp;TYPE&nbsp;kunnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lifnr&nbsp;TYPE&nbsp;lifnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;land1&nbsp;TYPE&nbsp;land1,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;ls_vbpa.<br />
+<br />
+DATA itab_vbpa TYPE TABLE OF ls_vbpa.<br />
+DATA itab_vbap TYPE TABLE OF ls_vbap.<br />
+DATA itab TYPE TABLE OF ls.<br />
+DATA LV_vbeln TYPE vbeln_va.<br />
+<br />
+SELECT-OPTIONS s_vbeln FOR lv_vbeln.<br />
+SELECTION-SCREEN BEGIN OF BLOCK b1 WITH FRAME TITLE TEXT-001.<br />
+&nbsp;&nbsp;PARAMETERS&nbsp;r1&nbsp;TYPE&nbsp;c&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;r1.<br />
+&nbsp;&nbsp;PARAMETERS&nbsp;r2&nbsp;TYPE&nbsp;c&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;r1&nbsp;DEFAULT&nbsp;'X'.<br />
+&nbsp;&nbsp;PARAMETERS&nbsp;r3&nbsp;TYPE&nbsp;c&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;r1.<br />
+SELECTION-SCREEN END OF BLOCK b1.<br />
+<br />
+CLASS ab_class DEFINITION ABSTRACT.<br />
+&nbsp;&nbsp;PUBLIC&nbsp;SECTION.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;TYPES&nbsp;:&nbsp;BEGIN&nbsp;OF&nbsp;ltss,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sign&nbsp;&nbsp;&nbsp;TYPE&nbsp;char1,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;option&nbsp;TYPE&nbsp;char2,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;low&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;vbeln_va,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;high&nbsp;&nbsp;&nbsp;TYPE&nbsp;vbeln_va,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;ltss.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;TYPES&nbsp;sel_vbeln&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;ltss.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;METHODS&nbsp;ab_method&nbsp;ABSTRACT&nbsp;IMPORTING&nbsp;pvbeln&nbsp;&nbsp;TYPE&nbsp;sel_vbeln<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING&nbsp;poutput&nbsp;TYPE&nbsp;itab.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;METHODS:&nbsp;vbak,vbak_display.<br />
+ENDCLASS.<br />
+<br />
+CLASS ab_class IMPLEMENTATION.<br />
+&nbsp;&nbsp;METHOD&nbsp;vbak.<br />
+&nbsp;&nbsp;ENDMETHOD.<br />
+<br />
+&nbsp;&nbsp;METHOD&nbsp;vbak_display.<br />
+&nbsp;&nbsp;ENDMETHOD.<br />
+ENDCLASS.<br />
+<br />
+CLASS vbap_class DEFINITION INHERITING FROM ab_class.<br />
+&nbsp;&nbsp;PUBLIC&nbsp;SECTION.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;METHODS&nbsp;ab_method&nbsp;REDEFINITION.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;METHODS&nbsp;vbak&nbsp;REDEFINITION.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;METHODS&nbsp;vbak_display&nbsp;REDEFINITION.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;METHODS&nbsp;:&nbsp;vbap,vbap_display.<br />
+ENDCLASS.<br />
+<br />
+CLASS vbap_class IMPLEMENTATION.<br />
+&nbsp;&nbsp;METHOD&nbsp;ab_method.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;me-&gt;ab_method(&nbsp;s_vbeln[]&nbsp;).<br />
+&nbsp;&nbsp;ENDMETHOD.<br />
+<br />
+&nbsp;&nbsp;METHOD&nbsp;vbak.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECT&nbsp;vbeln&nbsp;erzet&nbsp;erdat&nbsp;ernam&nbsp;vbtyp<br />
+&nbsp;&nbsp;&nbsp;FROM&nbsp;vbak<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INTO&nbsp;TABLE&nbsp;itab<br />
+&nbsp;&nbsp;&nbsp;WHERE&nbsp;vbeln&nbsp;IN&nbsp;s_vbeln.<br />
+&nbsp;&nbsp;ENDMETHOD.<br />
+<br />
+&nbsp;&nbsp;METHOD&nbsp;vbak_display.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;me-&gt;vbak(&nbsp;).<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;SCREEN&nbsp;100.<br />
+&nbsp;&nbsp;ENDMETHOD.<br />
+<br />
+<br />
+&nbsp;&nbsp;METHOD&nbsp;vbap.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECT&nbsp;vbeln&nbsp;posnr&nbsp;matnr&nbsp;pmatn&nbsp;matkl&nbsp;pstyv<br />
+&nbsp;&nbsp;&nbsp;&nbsp;FROM&nbsp;vbap<br />
+&nbsp;&nbsp;&nbsp;&nbsp;INTO&nbsp;TABLE&nbsp;itab_vbap<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHERE&nbsp;vbeln&nbsp;IN&nbsp;s_vbeln.<br />
+&nbsp;&nbsp;ENDMETHOD.<br />
+<br />
+&nbsp;&nbsp;METHOD&nbsp;vbap_display.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;me-&gt;vbap(&nbsp;).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;SCREEN&nbsp;101.<br />
+&nbsp;&nbsp;ENDMETHOD.<br />
+ENDCLASS.<br />
+<br />
+<br />
+CLASS vbpa_class DEFINITION INHERITING FROM ab_class.<br />
+&nbsp;&nbsp;PUBLIC&nbsp;SECTION.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;METHODS&nbsp;ab_method&nbsp;REDEFINITION.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;METHODS&nbsp;:&nbsp;vbpa,vbpa_display.<br />
+ENDCLASS.<br />
+<br />
+CLASS vbpa_class IMPLEMENTATION.<br />
+&nbsp;&nbsp;METHOD&nbsp;ab_method.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;me-&gt;ab_method(&nbsp;s_vbeln[]&nbsp;).<br />
+&nbsp;&nbsp;ENDMETHOD.<br />
+<br />
+&nbsp;&nbsp;METHOD&nbsp;vbpa.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECT&nbsp;vbeln&nbsp;posnr&nbsp;parvw&nbsp;kunnr&nbsp;lifnr&nbsp;land1<br />
+&nbsp;&nbsp;&nbsp;&nbsp;FROM&nbsp;vbpa<br />
+&nbsp;&nbsp;&nbsp;&nbsp;INTO&nbsp;TABLE&nbsp;itab_vbpa<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHERE&nbsp;vbeln&nbsp;IN&nbsp;&nbsp;s_vbeln.<br />
+&nbsp;&nbsp;ENDMETHOD.<br />
+<br />
+&nbsp;&nbsp;METHOD&nbsp;vbpa_display.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;me-&gt;vbpa(&nbsp;).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;SCREEN&nbsp;103.<br />
+&nbsp;&nbsp;ENDMETHOD.<br />
+ENDCLASS.<br />
+<br />
+START-OF-SELECTION.<br />
+<br />
+&nbsp;&nbsp;DATA(lo_obj1)&nbsp;=&nbsp;NEW&nbsp;vbap_class(&nbsp;).<br />
+&nbsp;&nbsp;DATA(lo_obj2)&nbsp;=&nbsp;NEW&nbsp;vbpa_class(&nbsp;).<br />
+<br />
+&nbsp;&nbsp;IF&nbsp;r1&nbsp;=&nbsp;'X'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lo_obj1-&gt;vbak_display(&nbsp;).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;SCREEN&nbsp;100.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;IF&nbsp;r2&nbsp;=&nbsp;'X'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lo_obj1-&gt;vbap_display(&nbsp;).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;SCREEN&nbsp;101.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;IF&nbsp;r3&nbsp;=&nbsp;'X'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lo_obj2-&gt;vbpa_display(&nbsp;).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;SCREEN&nbsp;103.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;include&nbsp;<a&nbsp;href&nbsp;="zalvoop_abstract_custom_641o01.html">zalvoop_abstract_custom_641o01</a>.<br />
+<br />
+&nbsp;&nbsp;include&nbsp;<a&nbsp;href&nbsp;="zalvoop_abstract_custom_641o02.html">zalvoop_abstract_custom_641o02</a>.<br />
+<br />
+&nbsp;&nbsp;include&nbsp;<a&nbsp;href&nbsp;="zalvoop_abstract_custom_641o03.html">zalvoop_abstract_custom_641o03</a>.<br />
+<br />
+&nbsp;&nbsp;include&nbsp;<a&nbsp;href&nbsp;="zalvoop_abstract_custom_641i01.html">zalvoop_abstract_custom_641i01</a>.<br />
+<br />
+&nbsp;&nbsp;include&nbsp;<a&nbsp;href&nbsp;="zalvoop_abstract_custom_641i02.html">zalvoop_abstract_custom_641i02</a>.<br />
+<br />
+&nbsp;&nbsp;include&nbsp;<a&nbsp;href&nbsp;="zalvoop_abstract_custom_641i03.html">zalvoop_abstract_custom_641i03</a>.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

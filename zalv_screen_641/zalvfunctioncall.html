@@ -1,0 +1,145 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZALVFUNCTIONCALL</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZALVFUNCTIONCALL</h2>
+<h3> Description: Include ZALVFUNCTIONCALL</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Include&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZALVFUNCTIONCALL<br />
+*&---------------------------------------------------------------------*<br />
+<br />
+   </div>
+   <div class="code">
+DATA lt_fieldcat TYPE slis_t_fieldcat_alv.<br />
+DATA ls_fieldcat TYPE slis_fieldcat_alv.<br />
+<br />
+ls_fieldcat-col_pos = 1.<br />
+ls_fieldcat-fieldname = 'EMP_ID'.<br />
+ls_fieldcat-tabname = 'ITAB'.<br />
+ls_fieldcat-seltext_l = 'Employee Id'.<br />
+APPEND ls_fieldcat TO lt_fieldcat.<br />
+CLEAR ls_fieldcat.<br />
+<br />
+ls_fieldcat-col_pos = 2.<br />
+ls_fieldcat-fieldname = 'FIRST_NAME'.<br />
+ls_fieldcat-tabname = 'ITAB'.<br />
+ls_fieldcat-seltext_l = 'First Name'.<br />
+APPEND ls_fieldcat TO lt_fieldcat.<br />
+CLEAR ls_fieldcat.<br />
+<br />
+ls_fieldcat-col_pos = 3.<br />
+ls_fieldcat-fieldname = 'LAST_NAME'.<br />
+ls_fieldcat-tabname = 'ITAB'.<br />
+ls_fieldcat-seltext_l = 'Last Name'.<br />
+APPEND ls_fieldcat TO lt_fieldcat.<br />
+CLEAR ls_fieldcat.<br />
+<br />
+ls_fieldcat-col_pos = 4.<br />
+ls_fieldcat-fieldname = 'PHONE_NO'.<br />
+ls_fieldcat-tabname = 'ITAB'.<br />
+ls_fieldcat-seltext_l = 'Phone Number'.<br />
+APPEND ls_fieldcat TO lt_fieldcat.<br />
+CLEAR ls_fieldcat.<br />
+<br />
+ls_fieldcat-col_pos = 5.<br />
+ls_fieldcat-fieldname = 'ADDRESS'.<br />
+ls_fieldcat-tabname = 'ITAB'.<br />
+ls_fieldcat-seltext_l = 'Address'.<br />
+APPEND ls_fieldcat TO lt_fieldcat.<br />
+CLEAR ls_fieldcat.<br />
+<br />
+ls_fieldcat-col_pos = 6.<br />
+ls_fieldcat-fieldname = 'CTC'.<br />
+ls_fieldcat-tabname = 'ITAB'.<br />
+ls_fieldcat-seltext_l = 'Ctc'.<br />
+APPEND ls_fieldcat TO lt_fieldcat.<br />
+CLEAR ls_fieldcat.<br />
+<br />
+ls_fieldcat-col_pos = 7.<br />
+ls_fieldcat-fieldname = 'EMP_FEEDBACK'.<br />
+ls_fieldcat-tabname = 'ITAB'.<br />
+ls_fieldcat-seltext_l = 'Feedback'.<br />
+ls_fieldcat-hotspot = 'X'.<br />
+APPEND ls_fieldcat TO lt_fieldcat.<br />
+CLEAR ls_fieldcat.<br />
+<br />
+CALL FUNCTION 'REUSE_ALV_GRID_DISPLAY'<br />
+&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;i_callback_program&nbsp;=&nbsp;sy-repid<br />
+&nbsp;&nbsp;&nbsp;&nbsp;it_fieldcat&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;lt_fieldcat<br />
+&nbsp;&nbsp;TABLES<br />
+&nbsp;&nbsp;&nbsp;&nbsp;t_outtab&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;itab<br />
+&nbsp;&nbsp;EXCEPTIONS<br />
+&nbsp;&nbsp;&nbsp;&nbsp;program_error&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;1<br />
+&nbsp;&nbsp;&nbsp;&nbsp;OTHERS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;2.<br />
+IF sy-subrc &lt;&gt; 0.<br />
+&nbsp;&nbsp;WRITE&nbsp;:&nbsp;'Enter&nbsp;Correct&nbsp;Data'.<br />
+ENDIF.<br />
+<br />
+FORM overview_user_command  USING r_ucomm LIKE sy-ucomm<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rs_selfield&nbsp;TYPE&nbsp;slis_selfield.<br />
+&nbsp;&nbsp;READ&nbsp;TABLE&nbsp;itab&nbsp;INTO&nbsp;wa&nbsp;INDEX&nbsp;rs_selfield-tabindex.<br />
+&nbsp;&nbsp;IF&nbsp;&nbsp;sy-subrc&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;SCREEN&nbsp;'0100'.<br />
+&nbsp;&nbsp;ENDIF.<br />
+ENDFORM.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZALV_COLORING_CELL_ROW641</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZALV_COLORING_CELL_ROW641</h2>
+<h3> Description: Simple ALV report using CL_SALV_TABLE class which also implements the</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&&nbsp;TITLE:&nbsp;SALV&nbsp;report&nbsp;using&nbsp;CL_SALV_TABLE&nbsp;class<br />
+*&-------------------------------*<br />
+*&&nbsp;Report&nbsp;&nbsp;ZALV_COLO<br />
+*&-------------------------------*<br />
+*&&nbsp;Output:&nbsp;Simple&nbsp;ALV&nbsp;report&nbsp;using&nbsp;CL_SALV_TABLE&nbsp;class&nbsp;which&nbsp;also&nbsp;implements&nbsp;the&nbsp;following:<br />
+*&<br />
+*&&nbsp;Set&nbsp;whole&nbsp;row&nbsp;colour<br />
+*&&nbsp;Set&nbsp;column&nbsp;colour<br />
+*&&nbsp;Set&nbsp;individual&nbsp;field&nbsp;colour<br />
+*&&nbsp;Hide&nbsp;a&nbsp;specific&nbsp;column<br />
+*&&nbsp;Update&nbsp;column&nbsp;header&nbsp;text<br />
+*&&nbsp;Set&nbsp;column&nbsp;width<br />
+*&&nbsp;Set&nbsp;report&nbsp;title/header<br />
+*&-------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zalv_coloring_cell_row641.<br />
+<br />
+TYPES: BEGIN OF t_report.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INCLUDE&nbsp;STRUCTURE&nbsp;sflight.<br />
+TYPES:   row_colo TYPE lvc_t_scol.<br />
+TYPES: END OF t_report.<br />
+<br />
+DATA: it_report TYPE TABLE OF t_report.<br />
+<br />
+DATA: lt_scol TYPE lvc_t_scol,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol&nbsp;TYPE&nbsp;lvc_s_scol.<br />
+<br />
+DATA salv_table TYPE REF TO cl_salv_table.          "The ALV table<br />
+DATA salv_columns TYPE REF TO cl_salv_columns_table.<br />
+<br />
+<br />
+<br />
+FIELD-SYMBOLS: &lt;report&gt; TYPE t_report .<br />
+<br />
+   </div>
+   <div class="codeComment">
+************************************************************************<br />
+   </div>
+   <div class="code">
+START-OF-SELECTION.<br />
+&nbsp;&nbsp;PERFORM&nbsp;setup_alv.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"setup&nbsp;SALV&nbsp;report<br />
+&nbsp;&nbsp;PERFORM&nbsp;data_retrieval.&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;get&nbsp;data&nbsp;from&nbsp;SAP&nbsp;tables<br />
+&nbsp;&nbsp;PERFORM&nbsp;row_colo_settings.&nbsp;"Row&nbsp;colour&nbsp;settings<br />
+<br />
+END-OF-SELECTION.<br />
+&nbsp;&nbsp;salv_table-&gt;display(&nbsp;).<br />
+   </div>
+   <div class="codeComment">
+************************************************************************<br />
+<br />
+   </div>
+   <div class="code">
+FORM data_retrieval.<br />
+&nbsp;&nbsp;SELECT&nbsp;*&nbsp;FROM&nbsp;sflight&nbsp;UP&nbsp;TO&nbsp;20&nbsp;ROWS&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;it_report.<br />
+ENDFORM.<br />
+<br />
+FORM setup_alv.<br />
+&nbsp;&nbsp;DATA:&nbsp;err_message&nbsp;TYPE&nbsp;REF&nbsp;TO&nbsp;cx_salv_msg.<br />
+<br />
+&nbsp;&nbsp;TRY.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cl_salv_table=&gt;factory(<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IMPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;r_salv_table&nbsp;=&nbsp;salv_table<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CHANGING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;t_table&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;it_report&nbsp;).<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;salv_columns&nbsp;=&nbsp;salv_table-&gt;get_columns(&nbsp;).<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set_optimize&nbsp;optimises&nbsp;the&nbsp;column&nbsp;width&nbsp;and&nbsp;will&nbsp;remove&nbsp;any&nbsp;width&nbsp;specification<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setup&nbsp;within&nbsp;column&nbsp;settings&nbsp;i.e.&nbsp;single_column-&gt;set_output_length<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;salv_columns-&gt;set_optimize(&nbsp;'X'&nbsp;).&nbsp;"optimise&nbsp;colums&nbsp;of&nbsp;SALV&nbsp;grid<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Assign&nbsp;field&nbsp;of&nbsp;SALV&nbsp;internal&nbsp;tablee&nbsp;that&nbsp;will&nbsp;store&nbsp;colour<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setting&nbsp;for&nbsp;each&nbsp;row<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;salv_columns-&gt;set_color_column(&nbsp;'ROW_COLO'&nbsp;)."set&nbsp;line&nbsp;colour&nbsp;of&nbsp;SALV&nbsp;report<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PERFORM&nbsp;layout_settings.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Setup&nbsp;each&nbsp;column&nbsp;including&nbsp;header&nbsp;text,&nbsp;visibility&nbsp;of&nbsp;a&nbsp;column<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PERFORM&nbsp;column_settings.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Setup&nbsp;SALV&nbsp;toolbar<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PERFORM&nbsp;functions_settings.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Setup&nbsp;display&nbsp;settings&nbsp;such&nbsp;as&nbsp;report&nbsp;title,&nbsp;zebra-striped&nbsp;pattern&nbsp;etc<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PERFORM&nbsp;display_settings.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CATCH&nbsp;cx_salv_msg&nbsp;INTO&nbsp;err_message.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;Add&nbsp;error&nbsp;processing<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;ENDTRY.<br />
+ENDFORM.<br />
+<br />
+<br />
+FORM layout_settings.<br />
+&nbsp;&nbsp;DATA:&nbsp;layout&nbsp;TYPE&nbsp;REF&nbsp;TO&nbsp;cl_salv_layout.<br />
+&nbsp;&nbsp;DATA:&nbsp;layout_key&nbsp;TYPE&nbsp;salv_s_layout_key.<br />
+<br />
+&nbsp;&nbsp;layout&nbsp;=&nbsp;salv_table-&gt;get_layout(&nbsp;).<br />
+<br />
+&nbsp;&nbsp;layout_key-report&nbsp;=&nbsp;sy-repid.<br />
+&nbsp;&nbsp;layout-&gt;set_key(&nbsp;layout_key&nbsp;).<br />
+<br />
+&nbsp;&nbsp;layout-&gt;set_save_restriction(&nbsp;if_salv_c_layout=&gt;restrict_none&nbsp;).<br />
+ENDFORM.<br />
+<br />
+<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;FORM&nbsp;column_settings.<br />
+*&---------------------------------------------------------------------*<br />
+*&nbsp;&nbsp;The&nbsp;ALV&nbsp;report&nbsp;will&nbsp;retrieve&nbsp;what&nbsp;it&nbsp;can&nbsp;from&nbsp;the&nbsp;associated<br />
+*&nbsp;&nbsp;internal&nbsp;table&nbsp;to&nbsp;build&nbsp;the&nbsp;fieldcatalog&nbsp;but&nbsp;you&nbsp;can&nbsp;overwrite&nbsp;them<br />
+*&nbsp;&nbsp;or&nbsp;add&nbsp;additional&nbsp;ones&nbsp;here&nbsp;i.e.&nbsp;column&nbsp;colour,&nbsp;hide&nbsp;a&nbsp;column,<br />
+*&nbsp;&nbsp;change&nbsp;header&nbsp;text,&nbsp;etc<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+FORM column_settings.<br />
+&nbsp;&nbsp;DATA:&nbsp;err_notfound&nbsp;TYPE&nbsp;REF&nbsp;TO&nbsp;cx_salv_not_found.<br />
+&nbsp;&nbsp;DATA:&nbsp;wa_scolo&nbsp;TYPE&nbsp;lvc_s_colo.<br />
+&nbsp;&nbsp;DATA&nbsp;column&nbsp;TYPE&nbsp;REF&nbsp;TO&nbsp;cl_salv_column.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Single&nbsp;column&nbsp;(header&nbsp;txt,&nbsp;hide&nbsp;column)<br />
+&nbsp;&nbsp;DATA&nbsp;column_tab&nbsp;TYPE&nbsp;REF&nbsp;TO&nbsp;cl_salv_column_table.&nbsp;"table&nbsp;of&nbsp;column&nbsp;properties&nbsp;(col&nbsp;colour)<br />
+<br />
+&nbsp;&nbsp;TRY.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;column&nbsp;=&nbsp;salv_columns-&gt;get_column(&nbsp;'CARRID'&nbsp;).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;column-&gt;set_short_text(&nbsp;'Carrier&nbsp;ID'&nbsp;).&nbsp;&nbsp;"Note:&nbsp;if&nbsp;text&nbsp;too&nbsp;long&nbsp;it&nbsp;will&nbsp;cause&nbsp;syntax&nbsp;error<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;column-&gt;set_medium_text(&nbsp;'Carrier&nbsp;ID'&nbsp;).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;column-&gt;set_long_text(&nbsp;'Carrier&nbsp;ID'&nbsp;).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;column-&gt;set_output_length(&nbsp;'15'&nbsp;).&nbsp;"Set&nbsp;specific&nbsp;width<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;column-&gt;set_visible(&nbsp;if_salv_c_bool_sap=&gt;true&nbsp;).&nbsp;&nbsp;&nbsp;"not&nbsp;reuired&nbsp;as&nbsp;true&nbsp;is&nbsp;the&nbsp;default<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"but&nbsp;just&nbsp;demonstrate&nbsp;the&nbsp;functionality<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;column&nbsp;=&nbsp;salv_columns-&gt;get_column(&nbsp;'SEATSOCC_F'&nbsp;).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;column-&gt;set_visible(&nbsp;if_salv_c_bool_sap=&gt;false&nbsp;).&nbsp;"&nbsp;hide&nbsp;a&nbsp;specifi&nbsp;SALV&nbsp;column<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;column_tab&nbsp;?=&nbsp;salv_columns-&gt;get_column(&nbsp;'PAYMENTSUM'&nbsp;).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scolo-col&nbsp;=&nbsp;3.&nbsp;"yellow<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scolo-int&nbsp;=&nbsp;1.&nbsp;"intesified<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;column_tab-&gt;set_color(&nbsp;wa_scolo&nbsp;).<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CATCH&nbsp;cx_salv_not_found&nbsp;INTO&nbsp;err_notfound.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;Add&nbsp;error&nbsp;processing<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;ENDTRY.<br />
+ENDFORM.<br />
+<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;FORM&nbsp;functions_settings.<br />
+*&---------------------------------------------------------------------*<br />
+*&nbsp;&nbsp;The&nbsp;code&nbsp;below&nbsp;simply&nbsp;displays&nbsp;all&nbsp;available&nbsp;functions&nbsp;within&nbsp;the<br />
+*&nbsp;ALV&nbsp;toolbar&nbsp;but&nbsp;this&nbsp;list&nbsp;can&nbsp;be&nbsp;restricted&nbsp;if&nbsp;required<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+FORM functions_settings.<br />
+&nbsp;&nbsp;DATA:&nbsp;functions&nbsp;TYPE&nbsp;REF&nbsp;TO&nbsp;cl_salv_functions_list.<br />
+<br />
+&nbsp;&nbsp;functions&nbsp;=&nbsp;salv_table-&gt;get_functions(&nbsp;).<br />
+&nbsp;&nbsp;functions-&gt;set_all(&nbsp;).<br />
+ENDFORM.<br />
+<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;FORM&nbsp;display_settings.<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+FORM display_settings.<br />
+&nbsp;&nbsp;DATA:&nbsp;display_settings&nbsp;TYPE&nbsp;REF&nbsp;TO&nbsp;cl_salv_display_settings.<br />
+<br />
+&nbsp;&nbsp;display_settings&nbsp;=&nbsp;salv_table-&gt;get_display_settings(&nbsp;).<br />
+&nbsp;&nbsp;display_settings-&gt;set_striped_pattern(&nbsp;if_salv_c_bool_sap=&gt;true&nbsp;).<br />
+&nbsp;&nbsp;display_settings-&gt;set_list_header(&nbsp;'Display&nbsp;Flight&nbsp;report'&nbsp;).<br />
+ENDFORM.<br />
+<br />
+<br />
+<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Form&nbsp;&nbsp;ROW_COLO_SETTINGS<br />
+*&---------------------------------------------------------------------*<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Setup&nbsp;colour&nbsp;settings&nbsp;for&nbsp;each&nbsp;row&nbsp;of&nbsp;the&nbsp;output&nbsp;table<br />
+*col_1&nbsp;col_background&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'0'.<br />
+*col_1&nbsp;col_heading&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'1'.<br />
+*col_1&nbsp;col_normal&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'2'.<br />
+*col_1&nbsp;col_total&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'3'.<br />
+*col_1&nbsp;col_key&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'4'.<br />
+*col_1&nbsp;col_positive&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'5'.<br />
+*col_1&nbsp;col_negative&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'6'.<br />
+*col_1&nbsp;col_group&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'7'.<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+FORM row_colo_settings .<br />
+<br />
+&nbsp;&nbsp;INCLUDE&nbsp;&lt;color&gt;.&nbsp;"click&nbsp;here&nbsp;to&nbsp;see&nbsp;possible&nbsp;colour&nbsp;values<br />
+<br />
+&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;it_report&nbsp;ASSIGNING&nbsp;&lt;report&gt;&nbsp;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CASE&nbsp;sy-tabix.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;1."&nbsp;set&nbsp;the&nbsp;colour&nbsp;of&nbsp;following&nbsp;fields&nbsp;on&nbsp;row&nbsp;1<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-fname&nbsp;=&nbsp;'CARRID'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-col&nbsp;=&nbsp;2.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-int&nbsp;=&nbsp;1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-inv&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;wa_scol&nbsp;TO&nbsp;&lt;report&gt;-row_colo.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-fname&nbsp;=&nbsp;'CONNID'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-col&nbsp;=&nbsp;3.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-int&nbsp;=&nbsp;1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-inv&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;wa_scol&nbsp;TO&nbsp;&lt;report&gt;-row_colo.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;2.&nbsp;"&nbsp;set&nbsp;colour&nbsp;of&nbsp;following&nbsp;fields&nbsp;on&nbsp;row&nbsp;2<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-fname&nbsp;=&nbsp;'CARRID'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-col&nbsp;=&nbsp;4.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-int&nbsp;=&nbsp;1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-inv&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;wa_scol&nbsp;TO&nbsp;&lt;report&gt;-row_colo.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-fname&nbsp;=&nbsp;'CONNID'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-col&nbsp;=&nbsp;5.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-int&nbsp;=&nbsp;1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-inv&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;wa_scol&nbsp;TO&nbsp;&lt;report&gt;-row_colo.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-fname&nbsp;=&nbsp;'FLDATE'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-col&nbsp;=&nbsp;6.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-int&nbsp;=&nbsp;1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-inv&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;wa_scol&nbsp;TO&nbsp;&lt;report&gt;-row_colo.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;3.&nbsp;"&nbsp;set&nbsp;colour&nbsp;of&nbsp;following&nbsp;fields&nbsp;on&nbsp;row&nbsp;3<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-fname&nbsp;=&nbsp;'CARRID'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-col&nbsp;=&nbsp;3.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-int&nbsp;=&nbsp;1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-inv&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;wa_scol&nbsp;TO&nbsp;&lt;report&gt;-row_colo.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-fname&nbsp;=&nbsp;'CONNID'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-col&nbsp;=&nbsp;4.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-int&nbsp;=&nbsp;1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-inv&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;wa_scol&nbsp;TO&nbsp;&lt;report&gt;-row_colo.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-fname&nbsp;=&nbsp;'FLDATE'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-col&nbsp;=&nbsp;5.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-int&nbsp;=&nbsp;1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-inv&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;wa_scol&nbsp;TO&nbsp;&lt;report&gt;-row_colo.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-fname&nbsp;=&nbsp;'PRICE'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-col&nbsp;=&nbsp;6.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-int&nbsp;=&nbsp;1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-inv&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;wa_scol&nbsp;TO&nbsp;&lt;report&gt;-row_colo.<br />
+<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-fname&nbsp;=&nbsp;'CURRENCY'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-col&nbsp;=&nbsp;7.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-int&nbsp;=&nbsp;1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-inv&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;wa_scol&nbsp;TO&nbsp;&lt;report&gt;-row_colo.<br />
+<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;4&nbsp;OR&nbsp;5.&nbsp;"set&nbsp;the&nbsp;colour&nbsp;of&nbsp;the&nbsp;whole&nbsp;row<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;You&nbsp;can&nbsp;also&nbsp;set&nbsp;the&nbsp;colour&nbsp;of&nbsp;the&nbsp;whole&nbsp;row&nbsp;by&nbsp;leaving&nbsp;the&nbsp;field&nbsp;name<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;field&nbsp;(i.e.&nbsp;fname&nbsp;)&nbsp;blank<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;&lt;report&gt;-price&nbsp;GT&nbsp;5000.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CLEAR:&nbsp;wa_scol-fname.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-col&nbsp;=&nbsp;6.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-int&nbsp;=&nbsp;1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-inv&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;wa_scol&nbsp;TO&nbsp;&lt;report&gt;-row_colo.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ELSE.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CLEAR:&nbsp;wa_scol-fname.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-col&nbsp;=&nbsp;5.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-int&nbsp;=&nbsp;1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_scol-color-inv&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;wa_scol&nbsp;TO&nbsp;&lt;report&gt;-row_colo.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDCASE.<br />
+&nbsp;&nbsp;ENDLOOP.<br />
+ENDFORM.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

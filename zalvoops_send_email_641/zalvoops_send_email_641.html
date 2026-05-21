@@ -1,0 +1,337 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZALVOOPS_SEND_EMAIL_641</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZALVOOPS_SEND_EMAIL_641</h2>
+<h3> Description: send email alv report</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZALVOOPS_SEND_EMAIL<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zalvoops_send_email_641.<br />
+<br />
+TYPES : BEGIN OF ls,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;order_number&nbsp;TYPE&nbsp;zorder_ono,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;order_odate&nbsp;&nbsp;TYPE&nbsp;zorder_od,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;payment_mode&nbsp;TYPE&nbsp;zorder_pm,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;total_amount&nbsp;TYPE&nbsp;zorder_ta,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;currency&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;zorder_cu,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;ls.<br />
+<br />
+TYPES : BEGIN OF lsd,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data(100)&nbsp;TYPE&nbsp;c,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;lsd.<br />
+<br />
+DATA itab TYPE TABLE OF ls.<br />
+DATA wa TYPE ls.<br />
+DATA itab_fieldcat TYPE slis_t_fieldcat_alv.<br />
+DATA wa_fieldcat TYPE slis_fieldcat_alv.<br />
+DATA itab_data TYPE TABLE OF lsd.<br />
+DATA wa_data TYPE lsd.<br />
+DATA lv_order(20) TYPE c.<br />
+DATA lv_amount(20) TYPE c.<br />
+DATA itab_binary TYPE solix_tab.<br />
+DATA lo_bcs TYPE REF TO cl_bcs.<br />
+DATA lo_sapuser TYPE REF TO cl_sapuser_bcs.<br />
+DATA lo_external_user TYPE REF TO cl_cam_address_bcs.<br />
+DATA lo_subject TYPE so_obj_des.<br />
+DATA lv_lines(20) TYPE n.<br />
+DATA itab_text TYPE soli_tab.<br />
+DATA wa_text TYPE soli.<br />
+DATA lo_document TYPE REF TO cl_document_bcs.<br />
+DATA lv_date(18) TYPE c.<br />
+DATA lv_attachment_subject TYPE sood-objdes.<br />
+DATA lv_result TYPE boolean.<br />
+<br />
+PARAMETERS p_odate TYPE zorder_head18-order_odate DEFAULT sy-datum.<br />
+PARAMETERS p_chk AS CHECKBOX DEFAULT 'X'.<br />
+<br />
+SELECT order_number order_odate payment_mode total_amount currency<br />
+FROM  zorder_head18<br />
+INTO TABLE itab<br />
+WHERE order_odate = p_odate.<br />
+<br />
+IF p_chk = 'X'.<br />
+&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;itab&nbsp;INTO&nbsp;wa.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;sy-tabix&nbsp;=&nbsp;1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CONCATENATE&nbsp;'Order&nbsp;Number'&nbsp;'Order&nbsp;Date'&nbsp;'Payment&nbsp;Mode'&nbsp;'Total&nbsp;amount'&nbsp;'Currency'&nbsp;INTO&nbsp;wa_data-data&nbsp;SEPARATED&nbsp;BY&nbsp;'|'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;wa_data&nbsp;TO&nbsp;itab_data.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CLEAR&nbsp;wa_data.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lv_order&nbsp;=&nbsp;wa-order_number.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lv_amount&nbsp;=&nbsp;wa-total_amount.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CONDENSE&nbsp;lv_amount.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CONCATENATE&nbsp;lv_order&nbsp;wa-order_odate&nbsp;wa-payment_mode&nbsp;lv_amount&nbsp;wa-currency&nbsp;INTO&nbsp;wa_data-data&nbsp;SEPARATED&nbsp;BY&nbsp;'|'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;wa_data&nbsp;TO&nbsp;itab_data.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CLEAR&nbsp;wa_data.<br />
+&nbsp;&nbsp;ENDLOOP.<br />
+<br />
+&nbsp;&nbsp;CALL&nbsp;FUNCTION&nbsp;'SCMS_TEXT_TO_BINARY'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;TABLES<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text_tab&nbsp;&nbsp;&nbsp;=&nbsp;itab_data<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;binary_tab&nbsp;=&nbsp;itab_binary<br />
+&nbsp;&nbsp;&nbsp;&nbsp;EXCEPTIONS<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;failed&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;1<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OTHERS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;2.<br />
+&nbsp;&nbsp;IF&nbsp;sy-subrc&nbsp;&lt;&gt;&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;RETURN.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;TRY.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;METHOD&nbsp;cl_bcs=&gt;create_persistent<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RECEIVING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result&nbsp;=&nbsp;lo_bcs.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CATCH&nbsp;cx_send_req_bcs.<br />
+&nbsp;&nbsp;ENDTRY.<br />
+<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;TRY.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;METHOD&nbsp;cl_sapuser_bcs=&gt;create<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_user&nbsp;=&nbsp;'TECH_54'<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RECEIVING<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result&nbsp;=&nbsp;lo_sapuser.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;CATCH&nbsp;cx_address_bcs.<br />
+*&nbsp;&nbsp;ENDTRY.<br />
+*<br />
+*&nbsp;&nbsp;TRY.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;METHOD&nbsp;lo_bcs-&gt;add_recipient<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_recipient&nbsp;=&nbsp;lo_sapuser.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;CATCH&nbsp;cx_send_req_bcs.<br />
+*&nbsp;&nbsp;ENDTRY.<br />
+<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;TRY.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;METHOD&nbsp;cl_cam_address_bcs=&gt;create_internet_address<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_address_string&nbsp;=&nbsp;'pavan.u@laderatechnology.com'<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_address_name&nbsp;&nbsp;&nbsp;=<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_incl_sapuser&nbsp;&nbsp;&nbsp;=<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RECEIVING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;lo_external_user.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CATCH&nbsp;cx_address_bcs.<br />
+&nbsp;&nbsp;ENDTRY.<br />
+<br />
+&nbsp;&nbsp;TRY.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;METHOD&nbsp;lo_bcs-&gt;add_recipient<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_recipient&nbsp;=&nbsp;lo_external_user.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CATCH&nbsp;cx_send_req_bcs.<br />
+&nbsp;&nbsp;ENDTRY.<br />
+<br />
+&nbsp;&nbsp;DESCRIBE&nbsp;TABLE&nbsp;itab&nbsp;LINES&nbsp;lv_lines.<br />
+<br />
+&nbsp;&nbsp;CONCATENATE&nbsp;p_odate+6(2)&nbsp;':'&nbsp;&nbsp;p_odate+4(2)&nbsp;':'&nbsp;&nbsp;p_odate+0(4)&nbsp;INTO&nbsp;lv_date.<br />
+<br />
+&nbsp;&nbsp;CONCATENATE&nbsp;lv_date&nbsp;','&nbsp;'Number&nbsp;of&nbsp;Header&nbsp;Data'&nbsp;':'&nbsp;lv_lines&nbsp;INTO&nbsp;lo_subject&nbsp;SEPARATED&nbsp;BY&nbsp;space.<br />
+<br />
+&nbsp;&nbsp;wa_text-line&nbsp;=&nbsp;'Dear&nbsp;Sir'.<br />
+&nbsp;&nbsp;APPEND&nbsp;wa_text&nbsp;TO&nbsp;itab_text.<br />
+&nbsp;&nbsp;CLEAR&nbsp;wa_text.<br />
+<br />
+&nbsp;&nbsp;wa_text-line&nbsp;=&nbsp;'Below&nbsp;is&nbsp;The&nbsp;Attached&nbsp;Document'.<br />
+&nbsp;&nbsp;APPEND&nbsp;wa_text&nbsp;TO&nbsp;itab_text.<br />
+&nbsp;&nbsp;CLEAR&nbsp;wa_text.<br />
+<br />
+&nbsp;&nbsp;wa_text-line&nbsp;=&nbsp;'Thanks&nbsp;&&nbsp;Regards'.<br />
+&nbsp;&nbsp;APPEND&nbsp;wa_text&nbsp;TO&nbsp;itab_text.<br />
+&nbsp;&nbsp;CLEAR&nbsp;wa_text.<br />
+<br />
+&nbsp;&nbsp;wa_text-line&nbsp;=&nbsp;'PAVAN&nbsp;UR'.<br />
+&nbsp;&nbsp;APPEND&nbsp;wa_text&nbsp;TO&nbsp;itab_text.<br />
+&nbsp;&nbsp;CLEAR&nbsp;wa_text.<br />
+<br />
+&nbsp;&nbsp;TRY.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;METHOD&nbsp;cl_document_bcs=&gt;create_document<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_type&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;'RAW'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_subject&nbsp;=&nbsp;lo_subject<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_length&nbsp;&nbsp;=<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_language&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;SPACE<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_importance&nbsp;&nbsp;&nbsp;&nbsp;=<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_sensitivity&nbsp;&nbsp;&nbsp;=<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_text&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;itab_text<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_hex&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_header&nbsp;&nbsp;=<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_sender&nbsp;&nbsp;=<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_vsi_profile&nbsp;&nbsp;=<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_vsi_scan_off&nbsp;=<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RECEIVING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;lo_document.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CATCH&nbsp;cx_document_bcs.<br />
+&nbsp;&nbsp;ENDTRY.<br />
+<br />
+&nbsp;&nbsp;CONCATENATE&nbsp;'Sales&nbsp;Header'&nbsp;'_'&nbsp;lv_date&nbsp;INTO&nbsp;lv_attachment_subject.<br />
+<br />
+&nbsp;&nbsp;TRY.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;METHOD&nbsp;lo_document-&gt;add_attachment<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_attachment_type&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;'XLS'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_attachment_subject&nbsp;=&nbsp;lv_attachment_subject<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_att_content_hex&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;itab_binary.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CATCH&nbsp;cx_document_bcs.<br />
+&nbsp;&nbsp;ENDTRY.<br />
+<br />
+&nbsp;&nbsp;TRY.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;METHOD&nbsp;lo_bcs-&gt;set_document<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_document&nbsp;=&nbsp;lo_document.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CATCH&nbsp;cx_send_req_bcs.<br />
+&nbsp;&nbsp;ENDTRY.<br />
+<br />
+<br />
+&nbsp;&nbsp;TRY.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;METHOD&nbsp;lo_bcs-&gt;set_send_immediately<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i_send_immediately&nbsp;=&nbsp;'X'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CATCH&nbsp;cx_send_req_bcs.<br />
+&nbsp;&nbsp;ENDTRY.<br />
+<br />
+<br />
+&nbsp;&nbsp;TRY.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;METHOD&nbsp;lo_bcs-&gt;send<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;EXPORTING<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;i_with_error_screen&nbsp;=&nbsp;SPACE<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RECEIVING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result&nbsp;=&nbsp;lv_result.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CATCH&nbsp;cx_send_req_bcs.<br />
+&nbsp;&nbsp;ENDTRY.<br />
+<br />
+&nbsp;&nbsp;IF&nbsp;lv_result&nbsp;IS&nbsp;NOT&nbsp;INITIAL.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;COMMIT&nbsp;WORK.<br />
+&nbsp;&nbsp;ENDIF.<br />
+ENDIF.<br />
+<br />
+<br />
+wa_fieldcat-col_pos = 1.<br />
+wa_fieldcat-fieldname = 'ORDER_NUMBER'.<br />
+wa_fieldcat-seltext_l = 'Order Number'.<br />
+APPEND wa_fieldcat TO itab_fieldcat.<br />
+CLEAR wa_fieldcat.<br />
+<br />
+wa_fieldcat-col_pos = 2.<br />
+wa_fieldcat-fieldname = 'ORDER_ODATE'.<br />
+wa_fieldcat-seltext_l = 'Order Date'.<br />
+APPEND wa_fieldcat TO itab_fieldcat.<br />
+CLEAR wa_fieldcat.<br />
+<br />
+wa_fieldcat-col_pos = 3.<br />
+wa_fieldcat-fieldname = 'PAYMENT_MODE'.<br />
+wa_fieldcat-seltext_l = 'Payment Mode'.<br />
+APPEND wa_fieldcat TO itab_fieldcat.<br />
+CLEAR wa_fieldcat.<br />
+<br />
+wa_fieldcat-col_pos = 4.<br />
+wa_fieldcat-fieldname = 'TOTAL_AMOUNT'.<br />
+wa_fieldcat-seltext_l = 'Total amount'.<br />
+APPEND wa_fieldcat TO itab_fieldcat.<br />
+CLEAR wa_fieldcat.<br />
+<br />
+wa_fieldcat-col_pos = 5.<br />
+wa_fieldcat-fieldname = 'CURRENCY'.<br />
+wa_fieldcat-seltext_l = 'Currency'.<br />
+APPEND wa_fieldcat TO itab_fieldcat.<br />
+CLEAR wa_fieldcat.<br />
+<br />
+CALL FUNCTION 'REUSE_ALV_GRID_DISPLAY'<br />
+&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;it_fieldcat&nbsp;&nbsp;&nbsp;=&nbsp;itab_fieldcat<br />
+&nbsp;&nbsp;TABLES<br />
+&nbsp;&nbsp;&nbsp;&nbsp;t_outtab&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;itab<br />
+&nbsp;&nbsp;EXCEPTIONS<br />
+&nbsp;&nbsp;&nbsp;&nbsp;program_error&nbsp;=&nbsp;1<br />
+&nbsp;&nbsp;&nbsp;&nbsp;OTHERS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;2.<br />
+IF sy-subrc &lt;&gt; 0.<br />
+&nbsp;&nbsp;RETURN.<br />
+ENDIF.<br />
+<br />
+<br />
+   </div>
+   <div class="codeComment">
+*Selection&nbsp;texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;P_CHK&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Send&nbsp;Mail<br />
+*&nbsp;P_ODATE&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

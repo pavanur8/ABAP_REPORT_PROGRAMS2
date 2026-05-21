@@ -1,0 +1,200 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZALV_TREE_641</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZALV_TREE_641</h2>
+<h3> Description: alv tree in</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="code">
+REPORT zalv_tree_641.<br />
+<br />
+TYPE-POOLS slis.<br />
+<br />
+TYPES : BEGIN OF ty_scarr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carrid&nbsp;&nbsp;&nbsp;TYPE&nbsp;scarr-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carrname&nbsp;TYPE&nbsp;scarr-carrname,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;ty_scarr.<br />
+<br />
+TYPES : BEGIN OF ty_spfli,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carrid&nbsp;TYPE&nbsp;spfli-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connid&nbsp;TYPE&nbsp;spfli-connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;ty_spfli.<br />
+<br />
+TYPES : BEGIN OF ty_sflight,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carrid&nbsp;TYPE&nbsp;sflight-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connid&nbsp;TYPE&nbsp;sflight-connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fldate&nbsp;TYPE&nbsp;sflight-fldate,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;ty_sflight.<br />
+<br />
+DATA itab_scarr TYPE TABLE OF ty_scarr.<br />
+DATA wa_scarr TYPE ty_scarr.<br />
+DATA itab_spfli TYPE TABLE OF ty_spfli.<br />
+DATA wa_spfli TYPE ty_spfli.<br />
+DATA itab_sflight TYPE TABLE OF ty_sflight.<br />
+DATA wa_sflight TYPE ty_sflight.<br />
+DATA itab_node  TYPE TABLE OF snodetext.<br />
+DATA wa_node  TYPE  snodetext.<br />
+<br />
+START-OF-SELECTION.<br />
+&nbsp;&nbsp;PERFORM&nbsp;data_fetch.<br />
+&nbsp;&nbsp;PERFORM&nbsp;build_tree.<br />
+&nbsp;&nbsp;PERFORM&nbsp;display_tree.<br />
+<br />
+FORM data_fetch .<br />
+&nbsp;&nbsp;SELECT&nbsp;carrid&nbsp;carrname<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FROM&nbsp;scarr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;INTO&nbsp;TABLE&nbsp;itab_scarr.<br />
+&nbsp;&nbsp;IF&nbsp;itab_scarr&nbsp;IS&nbsp;NOT&nbsp;INITIAL.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECT&nbsp;carrid&nbsp;connid<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FROM&nbsp;spfli&nbsp;INTO&nbsp;TABLE&nbsp;itab_spfli<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FOR&nbsp;ALL&nbsp;ENTRIES&nbsp;IN&nbsp;itab_scarr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;=&nbsp;itab_scarr-carrid.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;itab_spfli&nbsp;IS&nbsp;&nbsp;NOT&nbsp;INITIAL.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SELECT&nbsp;carrid&nbsp;connid<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FROM&nbsp;sflight<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INTO&nbsp;TABLE&nbsp;itab_sflight<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FOR&nbsp;ALL&nbsp;ENTRIES&nbsp;IN&nbsp;itab_spfli<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;=&nbsp;itab_spfli-carrid&nbsp;AND&nbsp;connid&nbsp;=&nbsp;itab_spfli-connid.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+&nbsp;&nbsp;ENDIF.<br />
+&nbsp;&nbsp;SORT&nbsp;:&nbsp;itab_scarr&nbsp;BY&nbsp;carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;itab_spfli&nbsp;BY&nbsp;carrid&nbsp;connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;itab_sflight&nbsp;BY&nbsp;carrid&nbsp;connid&nbsp;fldate.<br />
+ENDFORM.<br />
+<br />
+FORM build_tree .<br />
+&nbsp;&nbsp;CLEAR&nbsp;:&nbsp;itab_node,wa_node.<br />
+&nbsp;&nbsp;"Root&nbsp;Node<br />
+&nbsp;&nbsp;wa_node-type&nbsp;=&nbsp;'T'.<br />
+&nbsp;&nbsp;wa_node-name&nbsp;=&nbsp;'Airline'.<br />
+&nbsp;&nbsp;wa_node-tlevel&nbsp;=&nbsp;'01'.<br />
+&nbsp;&nbsp;wa_node-nlength&nbsp;=&nbsp;'23'.<br />
+&nbsp;&nbsp;wa_node-color&nbsp;=&nbsp;'05'.<br />
+<br />
+&nbsp;&nbsp;wa_node-text&nbsp;=&nbsp;'CARRER&nbsp;ID'.<br />
+&nbsp;&nbsp;wa_node-tlength1&nbsp;=&nbsp;'15'.<br />
+&nbsp;&nbsp;wa_node-tcolor1&nbsp;=&nbsp;'05'.<br />
+&nbsp;&nbsp;wa_node-text&nbsp;=&nbsp;'CARRER&nbsp;NAME&nbsp;'.<br />
+&nbsp;&nbsp;wa_node-tlength1&nbsp;=&nbsp;'20'.<br />
+&nbsp;&nbsp;wa_node-tcolor1&nbsp;=&nbsp;'05'.<br />
+&nbsp;&nbsp;APPEND&nbsp;wa_node&nbsp;TO&nbsp;itab_node.<br />
+&nbsp;&nbsp;CLEAR&nbsp;wa_node.<br />
+<br />
+&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;itab_scarr&nbsp;INTO&nbsp;wa_scarr.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wa_node-name&nbsp;=&nbsp;'CARRID'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wa_node-tlevel&nbsp;=&nbsp;'02'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wa_node-nlength&nbsp;=&nbsp;'15'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wa_node-color&nbsp;=&nbsp;'06'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wa_node-text&nbsp;=&nbsp;wa_scarr-carrid.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wa_node-tlength&nbsp;=&nbsp;'20'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wa_node-tcolor&nbsp;=&nbsp;'06'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wa_node-text&nbsp;=&nbsp;wa_scarr-carrname.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wa_node-tlength&nbsp;=&nbsp;'04'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wa_node-tcolor&nbsp;=&nbsp;'06'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;wa_node&nbsp;TO&nbsp;itab_node.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CLEAR&nbsp;wa_node.<br />
+<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;itab_spfli&nbsp;INTO&nbsp;wa_spfli&nbsp;WHERE&nbsp;carrid&nbsp;=&nbsp;wa_scarr-carrid.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_node-name&nbsp;=&nbsp;'CONNID'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_node-tlevel&nbsp;=&nbsp;'03'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_node-nlength&nbsp;=&nbsp;'06'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_node-color&nbsp;=&nbsp;'04'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_node-text&nbsp;=&nbsp;wa_spfli-connid.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_node-tlength&nbsp;=&nbsp;'04'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_node-tcolor&nbsp;=&nbsp;'04'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;wa_node&nbsp;TO&nbsp;itab_node.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CLEAR&nbsp;wa_node.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;itab_sflight&nbsp;INTO&nbsp;wa_sflight&nbsp;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_node-name&nbsp;=&nbsp;'FLDATE'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_node-tlevel&nbsp;=&nbsp;'04'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_node-nlength&nbsp;=&nbsp;'04'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_node-text&nbsp;=&nbsp;wa_sflight-fldate.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_node-tlength&nbsp;=&nbsp;'10'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wa_node-tcolor&nbsp;=&nbsp;'04'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;wa_node&nbsp;TO&nbsp;itab_node.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CLEAR&nbsp;wa_node.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDLOOP.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDLOOP.<br />
+&nbsp;&nbsp;ENDLOOP.<br />
+<br />
+ENDFORM.<br />
+<br />
+FORM display_tree .<br />
+<br />
+&nbsp;&nbsp;CALL&nbsp;FUNCTION&nbsp;'RS_TREE_CONSTRUCT'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;TABLES<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nodetab&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;itab_node<br />
+&nbsp;&nbsp;&nbsp;&nbsp;EXCEPTIONS<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tree_failure&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;1<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;id_not_found&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;2<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wrong_relationship&nbsp;=&nbsp;3<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OTHERS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;4.<br />
+&nbsp;&nbsp;IF&nbsp;sy-subrc&nbsp;&lt;&gt;&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;RETURN.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;CALL&nbsp;FUNCTION&nbsp;'RS_TREE_LIST_DISPLAY'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;callback_program&nbsp;=&nbsp;sy-cprog.<br />
+<br />
+ENDFORM.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>
